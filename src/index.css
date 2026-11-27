@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    /* LSC Kosmos Huisstijl */
+    --kosmos-orange: #F25A22;
+    --kosmos-orange-hover: #D94814;
+    --kosmos-gold: #F2AE19;
+    --kosmos-yellow: #F4DD56;
+    --kosmos-blue: #0060AA;
+    --kosmos-magenta: #C60450;
+    --kosmos-ink: #292928;
+    --kosmos-muted: #707070;
+    --kosmos-bg: #F5F5F5;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F5F5F5;
+    color: #292928;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .dark body {
+    background-color: #0F1115;
+    color: #F1F5F9;
+  }
+
+  /* Dyslexie-vriendelijke modus: Lexend, ruimere letter-/woordafstand en zachtere achtergrond */
+  .dyslexia-mode {
+    --font-display: 'Lexend', system-ui, sans-serif;
+    --font-sans: 'Lexend', system-ui, sans-serif;
+  }
+
+  .dyslexia-mode body {
+    background-color: #FDF8EC;
+    letter-spacing: 0.035em;
+    word-spacing: 0.12em;
+    line-height: 1.7;
+  }
+
+  .dyslexia-mode.dark body {
+    background-color: #14171D;
+    color: #F3EFE6;
+  }
+
+  .dyslexia-mode input,
+  .dyslexia-mode select,
+  .dyslexia-mode button {
+    letter-spacing: 0.03em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, kbd, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-star-float {
+  animation: gentle-float 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-star-float {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
