@@ -304,7 +304,7 @@ export default function App() {
       <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#171B22] mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#707070] dark:text-slate-400">
           <p>
-            Het Franse maatje · Elk talent laten schitteren — door juf Lynn
+            Het Franse maatje · Elk talent laten schitteren — door juf Lynn &copy; 2026 Juf Lynn — Alle rechten voorbehouden.
           </p>
           <p>
             Woordenschat gebaseerd op de Woordenlijst Frans bij de minimumdoelen lager onderwijs
